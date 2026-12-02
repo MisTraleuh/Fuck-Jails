@@ -58,9 +58,6 @@
   line-height: 1.07;
   white-space: nowrap;
 }
-.fj-hero h1 > span {
-  color: var(--fj-pink);
-}
 .fj-hero-copy > p {
   font-size: 18px;
   line-height: 1.7;
@@ -429,6 +426,10 @@
   .fj-hero h1 {
     font-size: clamp(46px, 8.5vw, 65px);
   }
+  .fj-magnetic-title-line {
+    margin-inline: auto;
+    justify-content: center;
+  }
   .fj-hero-copy > p {
     max-width: 350px;
     margin: 18px auto 0;
@@ -592,68 +593,53 @@
     monospace;
 }
 
-/* The word briefly breaks its own typographic boundary. */
-.fj-hero h1 > span {
-  color: inherit;
+/* Magnetic letterforms retain the original hero's scale and composition. */
+.fj-magnetic-copy {
+  min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: 20px;
 }
-.fj-hero h1 > .fj-title-last {
-  color: var(--fj-pink);
+.fj-hero .fj-magnetic-title {
+  font-weight: 500;
+  letter-spacing: -0.035em;
 }
-.fj-title-break {
-  display: inline-block;
+.fj-magnetic-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.14em;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 0.04em;
+}
+.fj-magnetic-think {
+  display: block;
+  font-size: 0.9em;
+  line-height: 1.07;
+}
+.fj-magnetic-last {
+  display: block;
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.07;
+}
+.fj-magnetic-word {
   position: relative;
-  animation: fj-type-break 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  display: inline-block;
+  color: var(--fj-pink);
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
 }
-.fj-title-echo {
+.fj-magnetic-word canvas {
   position: absolute;
-  inset: 0;
+  top: -60px;
+  left: -60px;
   pointer-events: none;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--fj-pink);
+}
+.fj-magnetic-word[data-ready="true"] .fj-magnetic-source {
   opacity: 0;
-  animation: fj-type-echo 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.fj-title-break:hover .fj-title-echo {
-  animation: none;
-  opacity: 0.5;
-  transform: translate(7px, -7px);
-  clip-path: polygon(0 0, 100% 0, 100% 48%, 0 48%);
-  transition:
-    opacity 0.25s,
-    transform 0.35s;
-}
-@keyframes fj-type-break {
-  0% {
-    transform: translate(-13px, 8px) skewX(-5deg);
-  }
-  55% {
-    transform: translate(2px, -2px) skewX(0deg);
-  }
-  100% {
-    transform: translate(0, 0);
-  }
-}
-@keyframes fj-type-echo {
-  0% {
-    opacity: 0;
-    transform: translate(-14px, 10px);
-    clip-path: inset(0 0 0 0);
-  }
-  35% {
-    opacity: 0.75;
-    transform: translate(12px, -12px);
-    clip-path: inset(0 0 40% 0);
-  }
-  75% {
-    opacity: 0.3;
-    transform: translate(4px, -4px);
-    clip-path: inset(0 0 66% 0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(0, 0);
-    clip-path: inset(0 0 100% 0);
-  }
 }
 
 /* A seamless ten-second escape, float and return cycle. */
@@ -1099,13 +1085,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fj-title-break,
-  .fj-title-echo {
-    animation: none !important;
-  }
-  .fj-title-echo {
-    display: none;
-  }
   .fj-sandbox[data-entered="true"] .fj-sandbox-svg * {
     animation: none !important;
   }
