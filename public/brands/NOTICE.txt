@@ -1,0 +1,5 @@
+Claude and Codex marks identify the compatible agents, not an endorsement.
+SVG sources: https://github.com/lobehub/lobe-icons (MIT).
+Claude trademark: Anthropic. Codex/OpenAI trademark: OpenAI.
+Python and C icons: existing seti-icons package (MIT), matching the site's code icons.
+GNU Bash logo: Simple Icons (CC0), https://github.com/simple-icons/simple-icons/blob/develop/icons/gnubash.svg

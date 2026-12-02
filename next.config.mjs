@@ -1,6 +1,7 @@
 import createNextDocsMDX from "next-docs-mdx/config"
 import { remarkCodeHike, recmaCodeHike } from "codehike/mdx"
 import { generateSearchIndex } from "./scripts/generate-search-index.mjs"
+import { buildSkillArchive } from "./scripts/build-skill.mjs"
 // import fs from "node:fs"
 // import { jsx, toJs } from "estree-util-to-js"
 // function recmaPlugin() {
@@ -26,6 +27,7 @@ const chConfig = {
 }
 
 await generateSearchIndex()
+await buildSkillArchive()
 
 const withMDX = createNextDocsMDX({
   mdxOptions: {
@@ -45,6 +47,7 @@ const config = {
   output: process.env.GITHUB_ACTIONS === 'true' ? 'export' : undefined,
   basePath: process.env.BASE_PATH || '',
   assetPrefix: process.env.BASE_PATH || '',
+  env: { NEXT_PUBLIC_BASE_PATH: process.env.BASE_PATH || '' },
   images: {
     // Images non optimisées uniquement pour l'export statique (GitHub Pages)
     unoptimized: process.env.GITHUB_ACTIONS === 'true',

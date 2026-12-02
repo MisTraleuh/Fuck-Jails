@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuck Jails"
+  short_description: "Python, C and Bash jail research from the repository"
+  default_prompt: "Use $fuck-jails to analyze this local CTF jail, find relevant bundled techniques, and verify a minimal candidate."

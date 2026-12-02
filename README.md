@@ -60,6 +60,31 @@ npm run build && npm start
 ```
 There isn’t a 50-page technical manual (by design), but the structure is tidy and predictable so you can dive right into the MDX.
 
+## Agent skill — Claude Code & Codex
+
+The portable [`fuck-jails` skill](skills/fuck-jails/SKILL.md) contains the complete Python, C and Bash cheat-sheet and demo corpus, including French and English variants. It routes the agent to relevant source material, checks runtime and filter prerequisites, and separates tested results from assumptions. JavaScript, PHP, Ruby and C++ remain roadmap items.
+
+- Installation guide: `/skills`, `/en/skills`, or `/fr/skills` on the local site.
+- Download: `/downloads/fuck-jails.zip`, also available directly from the Skills page preview.
+- Rebuild the corpus, archive, checksum and UI manifest: `npm run build:skill`. Development and production builds do this automatically through `next.config.mjs`.
+- The archive and generated references are checked in so installation from a Git clone works without Node.js or a website build.
+
+Install from your challenge folder with one command (Node.js and Git required):
+
+```sh
+# Claude Code
+npx skills add MisTraleuh/Fuck-Jails -a claude-code -y
+
+# Codex
+npx skills add MisTraleuh/Fuck-Jails -a codex -y
+```
+
+Start a new agent session, then invoke `/fuck-jails` inside Claude Code or `$fuck-jails` inside Codex. The repository itself exposes the canonical skill through relative symlinks in both discovery directories.
+
+The homepage and bilingual Skills page include a copyable command with an agent selector. During local preview, the command uses the local ZIP URL so it works before publishing the repository changes. The ZIP remains available as a secondary footer link for manual installation. The escape lab currently uses example percentages and times for the local design preview; these values are not collected benchmark results.
+
+References: [Claude Code skills](https://code.claude.com/docs/en/skills), [Codex skills](https://developers.openai.com/codex/skills).
+
 ---
 
 ## 🗺 Roadmap vibes

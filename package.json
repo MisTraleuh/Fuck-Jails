@@ -7,6 +7,7 @@
     "dev": "next dev",
     "start": "next start",
     "generate:search": "node scripts/generate-search-index.mjs",
+    "build:skill": "node scripts/build-skill.mjs",
     "update-sponsors": "node app/landing/sponsors/update.js"
   },
   "dependencies": {
