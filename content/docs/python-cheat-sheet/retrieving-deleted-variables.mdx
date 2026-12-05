@@ -1,0 +1,25 @@
+---
+title: Retrieving deleted variables
+description: Recover a value after del, even once the object is freed
+layout: PreviewAndImplementation
+---
+
+import { CodeWithNotes } from "@/components/code/code-with-notes"
+
+## !demo
+
+`del a` removes a name. What happens to the value depends on where it came from.
+
+## Literal value
+
+<Demo folder="python-cheat-sheet" name="deleted-variables-literal" displayUsage={false} />
+
+## Freed value, with its id
+
+<Demo folder="python-cheat-sheet" name="deleted-variables-ctypes" displayUsage={false} />
+
+## Freed value, no import, no id
+
+Returns the original object, not a copy.
+
+<Demo folder="python-cheat-sheet" name="deleted-variables-no-import" displayUsage={false} />
